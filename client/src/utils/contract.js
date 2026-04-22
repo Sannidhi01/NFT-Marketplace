@@ -1,7 +1,7 @@
 import { ethers } from "ethers";
 import Marketplace from "../Marketplace.json";
 
-const CONTRACT_ADDRESS = "PASTE_YOUR_CONTRACT_ADDRESS";
+const CONTRACT_ADDRESS = "paste contract address here";
 
 export const getContract = async () => {
     const provider = new ethers.BrowserProvider(window.ethereum);

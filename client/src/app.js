@@ -42,11 +42,21 @@ function App() {
     };
 
     useEffect(() => {
-        loadData();
+        const init = async () => {
+            try {
+                console.log("Starting app...");
+                await loadData();
+            } catch (err) {
+                console.error("ERROR:", err);
+            }
+        };
+        init();
     }, []);
 
+    if (!contract) return <h2>Loading...</h2>;
+
     return (
-        <div>
+        <div className="container">
             <Navbar account={account} />
             <MintForm mintNFT={mintNFT} />
             <Marketplace nfts={nfts} buyNFT={buyNFT} />

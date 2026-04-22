@@ -1,11 +1,12 @@
 const hre = require("hardhat");
 
 async function main() {
-    const NFTMarketplace = await hre.ethers.getContractFactory("NFTMarketplace");
-    const marketplace = await NFTMarketplace.deploy();
-    await marketplace.deployed();
+    const Marketplace = await hre.ethers.getContractFactory("NFTMarketplace");
+    const marketplace = await Marketplace.deploy();
 
-    console.log("Deployed to:", marketplace.address);
+    await marketplace.waitForDeployment();
+
+    console.log("Contract deployed at:", await marketplace.getAddress());
 }
 
 main().catch((error) => {
